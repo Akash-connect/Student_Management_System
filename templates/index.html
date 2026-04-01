@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <div class="hero-copy-wrap">
+                <p class="eyebrow"></p>
+                <h1>Student Management System</h1>
+                <p class="hero-copy">
+                   
+                </p>
+                <div class="hero-actions">
+                    <button class="primary-btn" type="button" id="focusFormBtn">Add New Student</button>
+                    <button class="ghost-btn" type="button" id="focusTableBtn">Browse Records</button>
+                </div>
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <span class="stat-label">Total Students</span>
+                        <strong class="stat-value" id="totalStudentsStat">0</strong>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-label">Departments</span>
+                        <strong class="stat-value" id="departmentCountStat">0</strong>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-label">Search Results</span>
+                        <strong class="stat-value" id="visibleStudentsStat">0</strong>
+                    </article>
+                </div>
+            </div>
+            <div class="hero-card" id="studentDetailCard">
+                <div class="card-kicker">Quick Preview</div>
+                <h2>Student Details</h2>
+                <p class="muted">Open any record to inspect details before editing or deleting.</p>
+                <div id="studentDetailContent" class="detail-content"></div>
+            </div>
+        </header>
+
+        <main class="dashboard">
+            <section class="panel form-panel" id="studentFormPanel">
+                <div class="panel-header panel-header-stack">
+                    <div>
+                        <div class="card-kicker">Student Form</div>
+                        <h2 id="formTitle">Add Student</h2>
+                        <p class="muted compact-text">Create a new record or switch to edit mode from the table.</p>
+                    </div>
+                    <button id="cancelEditBtn" class="secondary-btn hidden" type="button">Cancel Edit</button>
+                </div>
+
+                <div id="messageBox" class="message hidden"></div>
+
+                <form id="studentForm">
+                    <input type="hidden" id="studentId">
+
+                    <div class="field-group field-span-2">
+                        <label for="full_name">Full Name</label>
+                        <input type="text" id="full_name" placeholder="Enter full name" required>
+                    </div>
+
+                    <div class="field-group field-span-2">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="Enter email" required>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="phone">Phone</label>
+                        <input type="text" id="phone" placeholder="Enter phone number" required>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="year">Year</label>
+                        <input type="number" id="year" placeholder="Enter year" min="1" max="8" required>
+                    </div>
+
+                    <div class="field-group field-span-2">
+                        <label for="department">Department</label>
+                        <input type="text" id="department" placeholder="Enter department" required>
+                    </div>
+
+                    <div class="form-footer field-span-2">
+                        <p class="muted compact-text">Tip: unique email addresses keep records clean and easy to manage.</p>
+                        <button class="primary-btn" type="submit" id="submitBtn">Add Student</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel table-panel" id="studentTablePanel">
+                <div class="panel-header search-row">
+                    <div>
+                        <div class="card-kicker">Directory</div>
+                        <h2>All Students</h2>
+                        <p class="muted">Search by name or email, then preview or edit in one click.</p>
+                    </div>
+                    <div class="search-shell">
+                        <span class="search-icon">Search</span>
+                        <input type="search" id="searchInput" placeholder="Search students...">
+                    </div>
+                </div>
+
+                <div class="table-toolbar">
+                    <p class="muted compact-text" id="resultsSummary">Loading student records...</p>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Department</th>
+                                <th>Year</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentTableBody">
+                            <tr>
+                                <td colspan="7" class="empty-state">Loading students...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
